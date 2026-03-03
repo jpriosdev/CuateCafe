@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Costos - Tienda de Café</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>☕ Gestor de Costos - Tienda de Café</h1>
+                <p class="subtitle">Seguimiento unitario y por kilogramo</p>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="resumen">Resumen</button>
+            <button class="nav-tab" data-tab="presentaciones">Presentaciones</button>
+            <button class="nav-tab" data-tab="supuestos">Supuestos</button>
+            <button class="nav-tab" data-tab="graficas">Gráficas</button>
+            <button class="nav-tab" data-tab="costos">Costos/kg</button>
+        </nav>
+
+        <!-- Tab Content -->
+        <main class="content">
+            <!-- RESUMEN TAB -->
+            <section class="tab-content active" id="resumen">
+                <div class="section-title">Resumen Ejecutivo</div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-info">
+                            <div class="metric-label">Total Productos</div>
+                            <div class="metric-value" id="total-productos">--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">💰</div>
+                        <div class="metric-info">
+                            <div class="metric-label">Costo Promedio</div>
+                            <div class="metric-value" id="costo-promedio">--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">💵</div>
+                        <div class="metric-info">
+                            <div class="metric-label">Precio Promedio</div>
+                            <div class="metric-value" id="precio-promedio">--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">📈</div>
+                        <div class="metric-info">
+                            <div class="metric-label">Margen Promedio %</div>
+                            <div class="metric-value" id="margen-promedio">--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">✨</div>
+                        <div class="metric-info">
+                            <div class="metric-label">Margen Unitario Prom.</div>
+                            <div class="metric-value" id="margen-unitario">--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">🎯</div>
+                        <div class="metric-info">
+                            <div class="metric-label">Utilidad/kg Prom.</div>
+                            <div class="metric-value" id="utilidad-kg">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px;">
+                    <h3>Distribución por Tipo</h3>
+                    <div style="width: 100%; max-width: 400px; margin: 20px auto;">
+                        <canvas id="chartTipos"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRESENTACIONES TAB -->
+            <section class="tab-content" id="presentaciones">
+                <div class="section-title">Presentaciones y Productos</div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Peso (g)</th>
+                                <th>Tipo</th>
+                                <th>Costo Café</th>
+                                <th>Costo Empaque</th>
+                                <th>Costo Total</th>
+                                <th>Precio Venta</th>
+                                <th>Margen</th>
+                                <th>% Margen</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-presentaciones">
+                            <!-- Se llena con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SUPUESTOS TAB -->
+            <section class="tab-content" id="supuestos">
+                <div class="section-title">Supuestos y Parámetros</div>
+                <div class="supuestos-grid" id="supuestos-grid">
+                    <!-- Se llena con JavaScript -->
+                </div>
+            </section>
+
+            <!-- GRÁFICAS TAB -->
+            <section class="tab-content" id="graficas">
+                <div class="section-title">Análisis Visual</div>
+                
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Margen Unitario por Producto</h3>
+                        <canvas id="chartMargenes"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Comparativa: Costo vs Precio</h3>
+                        <canvas id="chartCostoVsPrecio"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Distribución de Costos (Promedio)</h3>
+                        <canvas id="chartDistribucionCostos"></canvas>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Margen % por Tipo</h3>
+                        <canvas id="chartMargenPorTipo"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COSTOS/KG TAB -->
+            <section class="tab-content" id="costos">
+                <div class="section-title">Desglose de Costos por Kilogramo</div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>Valor</th>
+                                <th>Nota</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-costos-kg">
+                            <!-- Se llena con JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Sistema de Gestión de Costos - Tienda de Café | Datos actualizados: <span id="fecha-actualizacion">--</span></p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
